@@ -1,6 +1,6 @@
 # Laue Studio · Single-crystal orientation
 
-[![Total LaueStudio.exe downloads across public releases](https://img.shields.io/github/downloads/zzyzzy2066-collab/LaueStudio-Downloads/LaueStudio.exe.svg?displayAssetName=false&labelColor=112c33&color=087b6b&label=EXE%20downloads)](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases)
+[![Total LaueStudio.exe downloads across public releases](https://img.shields.io/github/downloads/zzyzzy2066-collab/LaueStudio-Downloads/LaueStudio.exe.svg?displayAssetName=false&labelColor=112c33&color=087b6b&label=EXE%20downloads)](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases) [![Estimated views of both README translations](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads.svg?labelColor=112c33&color=28789b&label=README%20views)](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads/ "Counts badge loads across both guides, including repeat visits")
 
 [中文](README.md) · **English**　|　[Download LaueStudio.exe for Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [Release notes for v0.2.0](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0) · [Feedback](#report-a-problem)
 

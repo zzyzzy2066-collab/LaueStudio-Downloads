@@ -1,6 +1,6 @@
 # Laue Studio · 单晶定向
 
-[![LaueStudio.exe 所有公开版本的累计下载次数](https://img.shields.io/github/downloads/zzyzzy2066-collab/LaueStudio-Downloads/LaueStudio.exe.svg?displayAssetName=false&labelColor=112c33&color=087b6b&label=EXE%20%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD)](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases)
+[![LaueStudio.exe 所有公开版本的累计下载次数](https://img.shields.io/github/downloads/zzyzzy2066-collab/LaueStudio-Downloads/LaueStudio.exe.svg?displayAssetName=false&labelColor=112c33&color=087b6b&label=EXE%20%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD)](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases) [![中英文 README 累计浏览量估计值](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads.svg?labelColor=112c33&color=28789b&label=README%20%E6%B5%8F%E8%A7%88%E9%87%8F)](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads/ "按中英文 README 的徽章加载次数估算，包含重复访问")
 
 **中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [v0.2.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0) · [问题反馈](#反馈问题)
 
