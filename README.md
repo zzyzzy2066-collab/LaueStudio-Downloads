@@ -1,5 +1,7 @@
 # Laue Studio · 单晶定向
 
+[![LaueStudio.exe 所有公开版本的累计下载次数](https://img.shields.io/github/downloads/zzyzzy2066-collab/LaueStudio-Downloads/LaueStudio.exe.svg?displayAssetName=false&labelColor=112c33&color=087b6b&label=EXE%20%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD)](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases)
+
 **中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [v0.2.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0) · [问题反馈](#反馈问题)
 
 从一张背散射劳厄图估计入射束与 **a、b、c 晶轴**的夹角。如果已经知道沿束流的晶向或晶面法线，也可以直接输入指数计算。支持国际空间群号 1–230，提供 530 个晶胞设置条目。

@@ -1,5 +1,7 @@
 # Laue Studio · Single-crystal orientation
 
+[![Total LaueStudio.exe downloads across public releases](https://img.shields.io/github/downloads/zzyzzy2066-collab/LaueStudio-Downloads/LaueStudio.exe.svg?displayAssetName=false&labelColor=112c33&color=087b6b&label=EXE%20downloads)](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases)
+
 [中文](README.md) · **English**　|　[Download LaueStudio.exe for Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [Release notes for v0.2.0](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0) · [Feedback](#report-a-problem)
 
 Laue Studio estimates the angles between the incident beam and the **a, b and c axes** of a single crystal from a back-reflection Laue pattern. If you already know which crystal direction or plane normal lies along the beam, you can calculate the angles directly from its indices. The program supports all 230 space groups and offers 530 entries in the cell setting menu.
