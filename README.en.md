@@ -4,6 +4,10 @@
 
 Laue Studio estimates the angles between the incident beam and the **a, b and c axes** of a single crystal from a back-reflection Laue pattern. If you already know which crystal direction or plane normal lies along the beam, you can calculate the angles directly from its indices. The program supports all 230 space groups and offers 530 entries in the cell setting menu.
 
+![Laue Studio in English showing a simulated Laue pattern, matched spots, angles to the beam and a pole plot](docs/preview.en.png)
+
+*In the built-in Pnma example, the c axis lies closest to the beam at 35.47°. The purple arrow shows its azimuth on the image.*
+
 ## Choose your language
 
 Use **中文** or **English** in the top bar. On first launch, Laue Studio uses Chinese for a Chinese browser locale and English otherwise. If cookies are enabled, the browser remembers your choice on this computer. Switching languages keeps the image, inputs, zoom, selected candidate and current calculation. The PNG report follows the interface language. The CSV column names stay the same.
@@ -52,7 +56,7 @@ The unsigned Windows x64 executable for v0.2.0 is 59,309,394 bytes. In the downl
 5434d77db90d8ae2c6d52fbcba395677619ad245f83515e2cb827868ef9ee376
 ```
 
-GitHub’s automatic **Source code** archives contain only the two language versions of this guide. Download **LaueStudio.exe** to run the program. Third-party notices are available under **Help** in the app.
+Download **LaueStudio.exe** to run the program. GitHub’s automatic **Source code** archives contain only the documentation from this downloads repository. Third-party notices are available under **Help** in the app.
 
 ## Authors and contributors
 
