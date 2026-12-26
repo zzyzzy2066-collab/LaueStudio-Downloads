@@ -1,6 +1,6 @@
 # Laue Studio · Single-crystal orientation
 
-[中文](README.md) · **English**　|　[Download LaueStudio.exe for Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [Release notes for v0.2.0](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0)
+[中文](README.md) · **English**　|　[Download LaueStudio.exe for Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [Release notes for v0.2.0](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0) · [Feedback](#report-a-problem)
 
 Laue Studio estimates the angles between the incident beam and the **a, b and c axes** of a single crystal from a back-reflection Laue pattern. If you already know which crystal direction or plane normal lies along the beam, you can calculate the angles directly from its indices. The program supports all 230 space groups and offers 530 entries in the cell setting menu.
 
@@ -37,6 +37,12 @@ The preset assumes an uncropped 856 × 570 px image, a physical width of 155 mm,
 - **Compare the two columns.** **This setting** reports angles in one consistent coordinate frame. **Nearest equiv.** selects the nearest symmetry equivalent separately for each axis, so two rows can refer to the same physical line. Opposite directions count as the same axis. Angles range from 0° to 90°.
 - **Check competing solutions.** Compare the axes of high-scoring candidates. Beam angles also give angles to the sample surface normal only when the beam is perpendicular to the surface. As an independent check, rotate the sample by a small known angle and record another pattern. The on-screen arrow indicates azimuth only. Check the rotation convention of your stage separately.
 - **Save results.** Open **Export** to save a PNG of the view and angles or a JSON file with the parameters and results. In image mode, the CSV lists spots for the selected candidate. Rows with `unique_match = 1` count toward the match total.
+
+## Report a problem
+
+**Issues and attachments are public.** Keep unpublished Laue images, CIFs, raw data and full exports private. Remove sample identifiers, personal details and file paths from screenshots or error messages.
+
+Search [existing issues](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/issues) first. If the problem is new, sign in to GitHub and [report it in English](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/issues/new?body=Please%20use%20the%20built-in%20synthetic%20example%20when%20possible.%20Omit%20unpublished%20data%2C%20images%2C%20CIFs%2C%20sample%20identifiers%2C%20personal%20details%20and%20sensitive%20file%20paths.%0A%0A-%20Laue%20Studio%20version%20%28see%20Help%29%0A-%20Windows%20and%20browser%20versions%0A-%20Mode%20and%20interface%20language%0A-%20Reproducible%20with%20the%20built-in%20example%3F%0A%0A%23%23%23%20Steps%20to%20reproduce%0A%0A1.%20%0A%0A%23%23%23%20Expected%20result%0A%0A%23%23%23%20Actual%20result%20or%20sanitized%20error%20message%0A). Include the app version shown under **Help**, Windows and browser versions, steps to reproduce, and the expected and actual results. Try the built-in synthetic example first. If the problem involves confidential data, describe the symptoms only.
 
 ## Verify the download
 

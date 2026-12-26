@@ -1,6 +1,6 @@
 # Laue Studio · 单晶定向
 
-**中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [v0.2.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0)
+**中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [v0.2.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0) · [问题反馈](#反馈问题)
 
 从一张背散射劳厄图估计入射束与 **a、b、c 晶轴**的夹角。如果已经知道沿束流的晶向或晶面法线，也可以直接输入指数计算。支持国际空间群号 1–230，提供 530 个晶胞设置条目。
 
@@ -37,6 +37,12 @@
 - **区分两列读数。**「本组偏角」的三个值来自同一套坐标。「最近等价」逐轴寻找最靠近束流的对称等价方向，不同栏可能指向同一根物理轴线。正负端等价，角度范围为 0°–90°。
 - **复核候选。** 若有多个高分解，请比较它们的轴向。只有样品面垂直于束流时，偏角才能直接解释为晶轴与样品面法线的夹角。建议按已知小角度转动样品后复拍验证。图面箭头只给方位，不能直接决定旋钮的转向。
 - **导出结果。** 可保存当前视图和偏角 PNG、参数和结果 JSON。劳厄图模式还可导出当前候选的逐点 CSV，`unique_match = 1` 表示该点计入匹配。
+
+## 反馈问题
+
+**这里的讨论和附件对所有人公开。** 请勿上传未发表的劳厄图、CIF、原始数据或完整导出文件。截图和报错文字请先去掉样品编号、个人信息和本地路径。
+
+先在 [Issues](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/issues) 搜索相似问题。若没有，登录 GitHub 后[用中文提交反馈](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/issues/new?body=%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E6%88%96%E9%99%84%E4%B8%8A%E6%9C%AA%E5%85%AC%E5%BC%80%E7%9A%84%E6%95%B0%E6%8D%AE%E3%80%81%E5%9B%BE%E7%89%87%E3%80%81CIF%E3%80%81%E6%A0%B7%E5%93%81%E7%BC%96%E5%8F%B7%E3%80%81%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E6%88%96%E5%90%AB%E6%95%8F%E6%84%9F%E4%BF%A1%E6%81%AF%E7%9A%84%E6%96%87%E4%BB%B6%E8%B7%AF%E5%BE%84%E3%80%82%E8%AF%B7%E5%B0%BD%E9%87%8F%E4%BD%BF%E7%94%A8%E5%86%85%E7%BD%AE%E6%A8%A1%E6%8B%9F%E5%9B%BE%E6%8F%8F%E8%BF%B0%E9%97%AE%E9%A2%98%E3%80%82%0A%0A-%20Laue%20Studio%20%E7%89%88%E6%9C%AC%EF%BC%88%E8%A7%81%E3%80%8C%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E3%80%8D%EF%BC%89%EF%BC%9A%0A-%20Windows%20%E5%92%8C%E6%B5%8F%E8%A7%88%E5%99%A8%E7%89%88%E6%9C%AC%EF%BC%9A%0A-%20%E4%BD%BF%E7%94%A8%E6%A8%A1%E5%BC%8F%E3%80%81%E7%95%8C%E9%9D%A2%E8%AF%AD%E8%A8%80%EF%BC%9A%0A-%20%E5%86%85%E7%BD%AE%E6%A8%A1%E6%8B%9F%E5%9B%BE%E8%83%BD%E5%90%A6%E5%A4%8D%E7%8E%B0%EF%BC%9A%0A%0A%23%23%23%20%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4%0A%0A1.%20%0A%0A%23%23%23%20%E9%A2%84%E6%9C%9F%E7%BB%93%E6%9E%9C%0A%0A%23%23%23%20%E5%AE%9E%E9%99%85%E7%BB%93%E6%9E%9C%E6%88%96%E8%84%B1%E6%95%8F%E5%90%8E%E7%9A%84%E6%8A%A5%E9%94%99%0A)。请注明软件版本（见「使用说明」）、Windows 和浏览器版本、操作步骤、预期与实际结果。尽量用内置模拟图复现。涉及保密数据时，只描述现象。
 
 ## 文件校验
 
