@@ -1,12 +1,16 @@
 # Laue Studio · 单晶定向
 
-**中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.1.0/LaueStudio.exe) · [v0.1.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.1.0)
+**中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [v0.2.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0)
 
-从一张背散射劳厄图估计入射束与 **a、b、c 晶轴**的夹角。如果已经知道沿束流的晶向或晶面法线，也可以直接输入指数计算。支持国际空间群号 1–230 和 530 种晶胞设置。
+从一张背散射劳厄图估计入射束与 **a、b、c 晶轴**的夹角。如果已经知道沿束流的晶向或晶面法线，也可以直接输入指数计算。支持国际空间群号 1–230，提供 530 个晶胞设置条目。
+
+## 切换语言
+
+点击顶栏 **中文** 或 **English** 即可切换。首次启动时，浏览器语言为中文则显示中文，其他语言显示英文。允许 Cookie 时，浏览器会在本机记住你的选择。切换不会中断计算，也会保留图像、参数、缩放和当前候选解。导出的 PNG 跟随当前界面语言，CSV 列名保持不变。
 
 ## 第一次使用
 
-1. 在 64 位 Windows 上下载并双击 **LaueStudio.exe**。无需安装 Python。默认浏览器会打开中文界面，图像和晶胞数据都在本机处理。
+1. 在 64 位 Windows 上下载并双击 **LaueStudio.exe**。无需安装 Python。默认浏览器会打开程序界面，图像和晶胞数据都在本机处理。
 2. 程序自动分析一张模拟图。对照下表检查结果，点击右侧任一偏角查看图面方位。极图圆心表示束流方向，外圈为 90°。
 3. 关闭所有 Laue Studio 标签页后，程序约 15 秒内自动退出。
 
@@ -36,10 +40,10 @@
 
 ## 文件校验
 
-v0.1.0 为未签名的 Windows x64 单文件程序，共 59,299,311 字节。可在下载目录用 PowerShell 运行 `Get-FileHash .\LaueStudio.exe -Algorithm SHA256`，与下方 SHA-256 比对。
+v0.2.0 为未签名的 Windows x64 单文件程序，共 59,309,394 字节。可在下载目录用 PowerShell 运行 `Get-FileHash .\LaueStudio.exe -Algorithm SHA256`，与下方 SHA-256 比对。
 
 ```text
-9884a27b7211f2152d0cfd21667d6340c9a98199c65020665652f1061b201eed
+5434d77db90d8ae2c6d52fbcba395677619ad245f83515e2cb827868ef9ee376
 ```
 
 GitHub 自动生成的 **Source code** 压缩包只含中英文说明。运行程序请下载 **LaueStudio.exe**。第三方组件说明可在程序的「使用说明」中下载。
