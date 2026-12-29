@@ -2,9 +2,11 @@
 
 [![LaueStudio.exe 所有公开版本的累计下载次数](https://img.shields.io/github/downloads/zzyzzy2066-collab/LaueStudio-Downloads/LaueStudio.exe.svg?displayAssetName=false&labelColor=112c33&color=087b6b&label=EXE%20%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD)](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases) [![中英文 README 累计浏览量估计值](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads.svg?labelColor=112c33&color=28789b&label=README%20%E6%B5%8F%E8%A7%88%E9%87%8F)](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads/ "按中英文 README 的徽章加载次数估算，包含重复访问")
 
-**中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.2.0/LaueStudio.exe) · [v0.2.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.2.0) · [问题反馈](#反馈问题)
+**中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.3.0/LaueStudio.exe) · [v0.3.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.3.0) · [问题反馈](#反馈问题)
 
 从一张背散射劳厄图估计入射束与 **a、b、c 晶轴**的夹角。如果已经知道沿束流的晶向或晶面法线，也可以直接输入指数计算。支持国际空间群号 1–230，提供 530 个晶胞设置条目。
+
+**v0.3.0**　拼好一板晶体后，可以逐片检查谁偏了、偏了多少。拍下一片前，输入台面坐标就能算出 X、Y 各移多少。常用的仪器标定可以保存在本机。
 
 ![Laue Studio 中文界面，显示模拟劳厄图、匹配斑点、晶轴偏角和极图](docs/preview.png)
 
@@ -44,6 +46,34 @@
 - **复核候选。** 若有多个高分解，请比较它们的轴向。只有样品面垂直于束流时，偏角才能直接解释为晶轴与样品面法线的夹角。建议按已知小角度转动样品后复拍验证。图面箭头只给方位，不能直接决定旋钮的转向。
 - **导出结果。** 可保存当前视图和偏角 PNG、参数和结果 JSON。劳厄图模式还可导出当前候选的逐点 CSV，`unique_match = 1` 表示该点计入匹配。
 
+## 保存仪器标定
+
+在「单晶定向」载入原图，点 **预设库**，用仪器型号和采集模式命名。核对图像尺寸、图幅宽度、束心、有效距离 D 和寻峰设置，点 **保存 → 应用预设**。自动精修模式保存输入的 D 初值。
+
+预设只存于本机当前用户的目录，不含原图、文件名或晶胞。程序会禁用分辨率不匹配的条目。即使分辨率相同，换相机或改变采集几何后也要用已知取向的晶体复核。
+
+![仪器标定预设库，可保存图像尺寸、图幅宽度、束心、距离与寻峰设置](docs/presets.png)
+
+## 拼样分析
+
+点 **拼样分析 → 8 片模拟**。以 B 片为参考、容差取 1° 时，F 片主要在面内转了约 4°，G 片主要向面外倾了约 3°。H 片叠加了两套斑点，虽然首个候选很接近 B，仍标记为「待核」，暂不计入统计。
+
+![模拟拼样报告，F 和 G 超差，H 待核，7 片纳入统计](docs/assembly.png)
+
+1. 在「单晶定向」核对晶胞和标定。清空模拟清单后，加入同一晶相、同一相机设置下的 **2–64 张原图**。也可单独批量导入单图结果 JSON。仅平移样品架时，三个转角填 0。
+2. 选参考片、填容差，点 **开始拼样分析**。每张图独立定向，再在参考片附近的小角度范围内复核。点击片号，查看竞争解、留出点匹配以及小窗复核是否与独立解冲突。
+3. 比较各片相对参考片或整板稳健中心的偏差。填全质量后还可查看质量加权结果。可导出 CSV、保存 JSON 以便复算，或打印报告。
+
+**弱图先复核。** 若降低寻峰阈值后最近的轴发生变化，或图中叠加了两套斑点，请结合邻近位置的清晰图和未参与拟合的留出点复核。当前版本能提示疑似多畴，尚不能自动分离各畴。报告里的 RMS 衡量片间失配，中子摇摆曲线宽度仍需另行测量。
+
+## 位移计算
+
+点 **位移计算 → 位移示例**。从 (0.5, −0.5) mm 到 A (1, 1) mm，第一步为 (+0.5, +1.5) mm。若到 A 后台面实读为 (1.01, 0.90) mm，把实读填在下一目标 **B 行**。到 B (4, 1) mm 的校正位移就是 **(+2.99, +0.10) mm**。
+
+![位移示例，按顺序显示 8 个目标点，并用移动前的实读校正前往 B 的位移](docs/moves.png)
+
+可从拼样清单读取坐标，或从 Excel 粘贴 X、Y 两列，前面可加片号，末尾可加质量。请使用同一原点和轴向的台面绝对读数，单位为 mm。跳点或重排后会重算增量，可导出 CSV。程序只做离线计算，不连接 PSViewer，也不控制位移台或曝光。
+
 ## 反馈问题
 
 **这里的讨论和附件对所有人公开。** 请勿上传未发表的劳厄图、CIF、原始数据或完整导出文件。截图和报错文字请先去掉样品编号、个人信息和本地路径。
@@ -52,10 +82,10 @@
 
 ## 文件校验
 
-v0.2.0 为未签名的 Windows x64 单文件程序，共 59,309,394 字节。可在下载目录用 PowerShell 运行 `Get-FileHash .\LaueStudio.exe -Algorithm SHA256`，与下方 SHA-256 比对。
+v0.3.0 为未签名的 Windows x64 单文件程序，共 60,307,907 字节。可在下载目录用 PowerShell 运行 `Get-FileHash .\LaueStudio.exe -Algorithm SHA256`，与下方 SHA-256 比对。
 
 ```text
-5434d77db90d8ae2c6d52fbcba395677619ad245f83515e2cb827868ef9ee376
+91e192cd4ed4d4f431d1d63c5ef77875c8880cfc08f38763b59f137d388c0aed
 ```
 
 运行程序请下载 **LaueStudio.exe**。GitHub 自动生成的 **Source code** 压缩包只包含下载仓库的文档资料。第三方组件说明可在程序的「使用说明」中下载。
