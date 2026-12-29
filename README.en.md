@@ -2,11 +2,11 @@
 
 [![Total LaueStudio.exe downloads across public releases](https://img.shields.io/github/downloads/zzyzzy2066-collab/LaueStudio-Downloads/LaueStudio.exe.svg?displayAssetName=false&labelColor=112c33&color=087b6b&label=EXE%20downloads)](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases) [![Estimated views of both README translations](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads.svg?labelColor=112c33&color=28789b&label=README%20views)](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads/ "Counts badge loads across both guides, including repeat visits")
 
-[中文](README.md) · **English**　|　[Download LaueStudio.exe for Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.3.0/LaueStudio.exe) · [Release notes for v0.3.0](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.3.0) · [Feedback](#report-a-problem)
+[中文](README.md) · **English**　|　[Download LaueStudio.exe for Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.4.0/LaueStudio.exe) · [Release notes for v0.4.0](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.4.0) · [Feedback](#report-a-problem)
 
 Laue Studio estimates the angles between the incident beam and the **a, b and c axes** of a single crystal from a back-reflection Laue pattern. If you already know which crystal direction or plane normal lies along the beam, you can calculate the angles directly from its indices. The program supports all 230 space groups and offers 530 entries in the cell setting menu.
 
-**New in v0.3.0**　Compare individual crystals on a sample holder, calculate the X and Y moves between exposures, and save your instrument calibration locally.
+**New in v0.4.0**　For faint or overlapping patterns, try **Weak spot enhancement** and **Multi-domain indexing** under Single crystal. Choose **Two-domain demo** to try both without a lab image.
 
 ![Laue Studio in English showing a simulated Laue pattern, matched spots, angles to the beam and a pole plot](docs/preview.en.png)
 
@@ -46,6 +46,21 @@ The preset assumes an uncropped 856 × 570 px image, a physical width of 155 mm,
 - **Check competing solutions.** Compare the axes of high-scoring candidates. Beam angles also give angles to the sample surface normal only when the beam is perpendicular to the surface. As an independent check, rotate the sample by a small known angle and record another pattern. The on-screen arrow indicates azimuth only. Check the rotation convention of your stage separately.
 - **Save results.** Open **Export** to save a PNG of the view and angles or a JSON file with the parameters and results. In image mode, the CSV lists spots for the selected candidate. Rows with `unique_match = 1` count toward the match total.
 
+## Faint spots or overlapping patterns
+
+**Try the simulation first.** Select **Single crystal → Two-domain demo**. The orientations differ by an 8° rotation about b. With c selected, the inclinations to the beam are about 35.47° and 32.46°. The two c axes are about 8° apart in space. Their azimuths matter, so subtracting the inclinations alone misses part of the rotation.
+
+![Two-domain demo with green circles for A, amber squares for B and the orientation selector on the right](docs/domains.en.png)
+
+**Use your own image.** Check the unit cell and calibration, enable either or both options and select **Index pattern**. Both options are off by default, apply to single images only and take longer to run.
+
+- **Weak spot enhancement** estimates noise after background subtraction and can lower the spot detection threshold. A lower manual value is preserved. The display shows both settings. **Boost contrast** affects only the preview and exported view. The original file stays unchanged.
+- **Multi-domain indexing** fits A first, then searches the remaining spots for B at the same effective detector distance D. With at least 24 detected spots, the brightest 82% (up to 100) train the fit. The remaining spots through 200 are held out. The second group appears only if it accounts for enough additional holdout spots and passes checks on support, coverage and residuals.
+
+**Inspect the result.** Green circles mark A and amber squares mark B. Shared spots count once in the combined total. Choose **Holdout only** to see matches outside the fit. Switch between A and B in the right panel for their angles, pole plots and arrows. The two groups belong to candidate 1. Export the current view as PNG, both groups as CSV or the full result as JSON. Assembly compares one orientation per crystal. Review dual-group JSON separately.
+
+This experimental feature searches for up to two orientations of the same phase. An absent B does not rule out other domains. The patterns could also come from separate crystallites. Positions alone cannot establish a twin law or volume fraction. Check each group with a smaller beam or a translated sample. Share feedback in [Issues](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/issues) using synthetic examples and omitting unpublished data.
+
 ## Save an instrument calibration
 
 Open an original image in **Single crystal → Presets**. Name the instrument and acquisition mode. Check the pixel dimensions, physical width, beam center, effective distance D and spot detection settings. Choose **Save → Apply preset**. In refinement mode, the preset stores your initial D.
@@ -64,7 +79,7 @@ Choose **Assembly → 8-crystal demo**. With B as the reference and a 1° tolera
 2. Choose a reference and tolerance, then click **Analyze assembly**. Each pattern is indexed independently. A second search checks a small angular range around the reference. Click an ID to inspect competing solutions, held-out spots and any disagreement between the two searches.
 3. Compare the crystals with the reference or the robust center of the assembly. Enter all masses to enable mass weighting. Export the table as CSV, save a JSON report for reanalysis or print the results.
 
-**Check weak patterns.** If the nearest axis changes with the detection threshold or two patterns overlap, check a clearer neighboring image and the spots held out of the fit. This version can flag possible domains but cannot separate them automatically. The RMS describes misorientation across crystals. A neutron rocking width requires a separate measurement.
+**Check weak patterns.** If the nearest axis changes with the detection threshold or two patterns overlap, check a clearer neighboring image and the spots held out of the fit. Check flagged images individually under Single crystal. The RMS describes misorientation across crystals. A neutron rocking width requires a separate measurement.
 
 ## Calculate XY moves
 
@@ -82,10 +97,10 @@ Search [existing issues](https://github.com/zzyzzy2066-collab/LaueStudio-Downloa
 
 ## Verify the download
 
-The unsigned Windows x64 executable for v0.3.0 is 60,307,907 bytes. In the download folder, run `Get-FileHash .\LaueStudio.exe -Algorithm SHA256` in PowerShell and compare the result with this SHA-256 digest.
+The unsigned Windows x64 executable for v0.4.0 is 60,320,611 bytes. In the download folder, run `Get-FileHash .\LaueStudio.exe -Algorithm SHA256` in PowerShell and compare the result with this SHA-256 digest.
 
 ```text
-91e192cd4ed4d4f431d1d63c5ef77875c8880cfc08f38763b59f137d388c0aed
+e92605b3763656ef76d0c2974ee56cc67047787ba7be131d3d1a0222fb8591f9
 ```
 
 Download **LaueStudio.exe** to run the program. GitHub’s automatic **Source code** archives contain only the documentation from this downloads repository. Third-party notices are available under **Help** in the app.

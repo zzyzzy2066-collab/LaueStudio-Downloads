@@ -2,11 +2,11 @@
 
 [![LaueStudio.exe 所有公开版本的累计下载次数](https://img.shields.io/github/downloads/zzyzzy2066-collab/LaueStudio-Downloads/LaueStudio.exe.svg?displayAssetName=false&labelColor=112c33&color=087b6b&label=EXE%20%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD)](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases) [![中英文 README 累计浏览量估计值](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads.svg?labelColor=112c33&color=28789b&label=README%20%E6%B5%8F%E8%A7%88%E9%87%8F)](https://hits.sh/github.com/zzyzzy2066-collab/LaueStudio-Downloads/ "按中英文 README 的徽章加载次数估算，包含重复访问")
 
-**中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.3.0/LaueStudio.exe) · [v0.3.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.3.0) · [问题反馈](#反馈问题)
+**中文** · [English guide](README.en.md)　|　[下载 LaueStudio.exe · Windows x64](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/download/v0.4.0/LaueStudio.exe) · [v0.4.0 发布说明](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/releases/tag/v0.4.0) · [问题反馈](#反馈问题)
 
 从一张背散射劳厄图估计入射束与 **a、b、c 晶轴**的夹角。如果已经知道沿束流的晶向或晶面法线，也可以直接输入指数计算。支持国际空间群号 1–230，提供 530 个晶胞设置条目。
 
-**v0.3.0**　拼好一板晶体后，可以逐片检查谁偏了、偏了多少。拍下一片前，输入台面坐标就能算出 X、Y 各移多少。常用的仪器标定可以保存在本机。
+**v0.4.0**　斑点很暗，或者一张图上像是叠了两套花样？在「单晶定向」里试试 **弱斑点增强** 和 **多畴定向**。点「双畴模拟」就能体验，无需准备实验图。
 
 ![Laue Studio 中文界面，显示模拟劳厄图、匹配斑点、晶轴偏角和极图](docs/preview.png)
 
@@ -46,6 +46,21 @@
 - **复核候选。** 若有多个高分解，请比较它们的轴向。只有样品面垂直于束流时，偏角才能直接解释为晶轴与样品面法线的夹角。建议按已知小角度转动样品后复拍验证。图面箭头只给方位，不能直接决定旋钮的转向。
 - **导出结果。** 可保存当前视图和偏角 PNG、参数和结果 JSON。劳厄图模式还可导出当前候选的逐点 CSV，`unique_match = 1` 表示该点计入匹配。
 
+## 斑点很暗，或怀疑有两套取向
+
+**先试内置模拟。** 点「单晶定向 → 双畴模拟」。两组晶体绕 b 轴相差 8°。选 c 轴时，两组相对束流的偏角分别约为 35.47° 和 32.46°，两根 c 轴在空间中相差约 8°。方向还取决于图面方位，直接相减两个偏角会漏掉这部分差异。
+
+![双畴模拟，绿色圆圈与黄色方框分别标出两组斑点，右侧切换取向](docs/domains.png)
+
+**换成自己的图。** 核对晶胞和标定后，按需要勾选下面一项或两项，再点「开始定向」。两项默认关闭，仅作用于单张图，搜索耗时会增加。
+
+- **弱斑点增强**　先估计扣除背景后的噪声，自动下调寻峰阈值。更低的手动阈值会保留。界面显示原阈值和实际阈值。「增强显示」只影响预览和导出的画面，原图不变。
+- **多畴定向**　先求 A 组，再用相同的有效距离 D，从剩余斑点里找 B 组。检出至少 24 点时，按强度选前 82%（最多 100 个）拟合，其余至第 200 个点留作复核。只有 B 组额外解释了足够多的留出点，并通过匹配数、分布和残差检查，才显示双组候选。
+
+**检查结果。** 绿色圆圈标 A，黄色方框标 B，重叠点只计一次。勾选「仅留出点」看两组能否解释未参与拟合的点。切换右栏 A、B 查看对应的偏角、极图和箭头。双组结果绑定候选 1。可导出当前视图 PNG、两组逐点 CSV 或完整 JSON。拼样分析仍按每片一个取向比较，双组 JSON 请单独检查。
+
+这是试用功能，最多检索同一晶相的两套取向。未检出 B 不能排除多畴。两套匹配也可能来自不同晶块，无法单凭位置确认孪晶律或估算体积分数。建议缩小光斑或平移后复拍，检查每一组是否稳定。欢迎到 [Issues](https://github.com/zzyzzy2066-collab/LaueStudio-Downloads/issues) 反馈测试结果，请优先用模拟图并隐去未公开数据。
+
 ## 保存仪器标定
 
 在「单晶定向」载入原图，点 **预设库**，用仪器型号和采集模式命名。核对图像尺寸、图幅宽度、束心、有效距离 D 和寻峰设置，点 **保存 → 应用预设**。自动精修模式保存输入的 D 初值。
@@ -64,7 +79,7 @@
 2. 选参考片、填容差，点 **开始拼样分析**。每张图独立定向，再在参考片附近的小角度范围内复核。点击片号，查看竞争解、留出点匹配以及小窗复核是否与独立解冲突。
 3. 比较各片相对参考片或整板稳健中心的偏差。填全质量后还可查看质量加权结果。可导出 CSV、保存 JSON 以便复算，或打印报告。
 
-**弱图先复核。** 若降低寻峰阈值后最近的轴发生变化，或图中叠加了两套斑点，请结合邻近位置的清晰图和未参与拟合的留出点复核。当前版本能提示疑似多畴，尚不能自动分离各畴。报告里的 RMS 衡量片间失配，中子摇摆曲线宽度仍需另行测量。
+**弱图先复核。** 若降低寻峰阈值后最近的轴发生变化，或图中叠加了两套斑点，请结合邻近位置的清晰图和未参与拟合的留出点复核。拼样页提示疑似多畴时，可将该图单独放到「单晶定向」中检查。报告里的 RMS 衡量片间失配，中子摇摆曲线宽度仍需另行测量。
 
 ## 位移计算
 
@@ -82,10 +97,10 @@
 
 ## 文件校验
 
-v0.3.0 为未签名的 Windows x64 单文件程序，共 60,307,907 字节。可在下载目录用 PowerShell 运行 `Get-FileHash .\LaueStudio.exe -Algorithm SHA256`，与下方 SHA-256 比对。
+v0.4.0 为未签名的 Windows x64 单文件程序，共 60,320,611 字节。可在下载目录用 PowerShell 运行 `Get-FileHash .\LaueStudio.exe -Algorithm SHA256`，与下方 SHA-256 比对。
 
 ```text
-91e192cd4ed4d4f431d1d63c5ef77875c8880cfc08f38763b59f137d388c0aed
+e92605b3763656ef76d0c2974ee56cc67047787ba7be131d3d1a0222fb8591f9
 ```
 
 运行程序请下载 **LaueStudio.exe**。GitHub 自动生成的 **Source code** 压缩包只包含下载仓库的文档资料。第三方组件说明可在程序的「使用说明」中下载。
